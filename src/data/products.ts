@@ -1,0 +1,863 @@
+import { ComboPackage, Product, Testimonial } from "@/types/product";
+
+export const PRODUCTS: Product[] = [
+  // ==========================================
+  // BÁNH NGỌT (PASTRY) - 15 MÓN VIRGO ULSA v2
+  // ==========================================
+  {
+    id: "SP01",
+    slug: "banh-bo-thot-not",
+    name: "Bánh bò thốt nốt (kèm sốt cốt dừa 50ml)",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 80000,
+    unit: "ổ (~410–430g)",
+    orderType: "daily",
+    badge: "Bán hàng ngày",
+    priceNote: "Có bán nửa ổ 42.000đ • Sốt cốt dừa thêm 10.000đ/hũ",
+    shortDescription:
+      "Bánh bò rễ tre mềm dai, thơm lừng vị đường thốt nốt An Giang nguyên chất, ăn kèm sốt cốt dừa béo ngậy thanh dịu.",
+    ingredients: [
+      "Bột gạo tẻ chọn lọc & bột năng",
+      "Đường thốt nốt An Giang nguyên chất",
+      "Nước cốt dừa tươi ép lạnh",
+      "Men nở tự nhiên & lá dứa tươi",
+    ],
+    nutrition: {
+      calories: "245 kcal / 100g",
+      protein: "3.2g",
+      carbs: "44g",
+      fat: "6.5g",
+      fiber: "1.2g",
+      notes: "Dùng 100% đường thốt nốt tự nhiên, ngọt thanh không gắt cổ.",
+    },
+    storageInstructions:
+      "Nhiệt độ phòng nơi thoáng mát trong ngày. Nếu qua đêm, bọc kín bảo quản ngăn mát tủ lạnh và hấp nóng lại 3–5 phút trước khi dùng để bánh mềm xốp như mới.",
+    shelfLife: "1 ngày ở nhiệt độ phòng • 3 ngày trong ngăn mát tủ lạnh",
+    image: "/images/products/pastry-sp01.png",
+    featured: true,
+    tags: ["Best-seller", "Truyền thống"],
+  },
+  {
+    id: "SP02a",
+    slug: "banh-tart-trung-truyen-thong",
+    name: "Bánh tart trứng (truyền thống)",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 20000,
+    unit: "chiếc (7–8cm)",
+    orderType: "daily",
+    badge: "Bán hàng ngày",
+    shortDescription:
+      "Vỏ tart ngàn lớp giòn rụm ôm trọn phần nhân kem trứng nướng cháy xém nhẹ, béo mịn tan ngay đầu lưỡi.",
+    ingredients: [
+      "Bơ lạt Pháp & bột mì đa dụng",
+      "Lòng đỏ trứng gà tươi",
+      "Whipping cream & sữa tươi không đường",
+      "Đường tinh luyện & tinh chất vani",
+    ],
+    nutrition: {
+      calories: "210 kcal / chiếc",
+      protein: "4.5g",
+      carbs: "21g",
+      fat: "12g",
+      fiber: "0.5g",
+      notes: "Nướng mới mỗi sáng, thơm ngậy tự nhiên không phẩm màu.",
+    },
+    storageInstructions:
+      "Ngon nhất khi dùng ấm trong ngày. Bảo quản hộp kín ngăn mát tủ lạnh, nướng lại bằng nồi chiên không dầu ở 160°C trong 3–4 phút để vỏ giòn trở lại.",
+    shelfLife: "Trong ngày ở nhiệt độ phòng • 2–3 ngày trong ngăn mát",
+    image: "/images/products/pastry-sp02a.png",
+    featured: true,
+    tags: ["Hot", "Sinh viên mê"],
+  },
+  {
+    id: "SP02b",
+    slug: "banh-tart-trung-mix-qua",
+    name: "Bánh tart trứng mix quả",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 35000,
+    unit: "chiếc (7–8cm)",
+    orderType: "preorder",
+    badge: "Pre-order",
+    priceNote: "Đặt trước ít nhất 1 ngày để chuẩn bị trái cây tươi",
+    shortDescription:
+      "Phiên bản nâng cấp của tart trứng truyền thống với topping dâu tây, việt quất, xoài hoặc kiwi tươi mát cân bằng vị béo.",
+    ingredients: [
+      "Đế tart ngàn lớp bơ Pháp",
+      "Nhân kem trứng sữa vani",
+      "Trái cây tươi theo mùa (dâu tây, việt quất, kiwi/xoài)",
+      "Mứt phủ glaze tự nhiên giữ độ tươi",
+    ],
+    nutrition: {
+      calories: "225 kcal / chiếc",
+      protein: "4.6g",
+      carbs: "25g",
+      fat: "12g",
+      fiber: "1.4g",
+      notes: "Bổ sung vitamin từ trái cây tươi cắt mới mỗi đơn.",
+    },
+    storageInstructions:
+      "Bắt buộc bảo quản ngăn mát tủ lạnh (2–5°C) để giữ trái cây tươi ngon và nhân kem ổn định.",
+    shelfLife: "24–36 giờ trong ngăn mát tủ lạnh",
+    image: "/images/products/pastry-sp02b.jpg",
+    tags: ["Pre-order", "Trái cây tươi"],
+  },
+  {
+    id: "SP03a",
+    slug: "tiramisu-truyen-thong",
+    name: "Tiramisu (truyền thống)",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 42000,
+    unit: "ly (150–180ml)",
+    orderType: "daily",
+    badge: "Bán hàng ngày",
+    shortDescription:
+      "Lớp kem Mascarpone mịn mượt quyện cùng cốt bánh ladyfinger thấm đẫm cà phê espresso và bột cacao nguyên chất đắng nhẹ.",
+    ingredients: [
+      "Phô mai Mascarpone Ý",
+      "Kem tươi Whipping cream & lòng đỏ trứng thanh trùng",
+      "Bánh quy Champagne (Ladyfinger)",
+      "Cà phê Espresso rang mộc & bột cacao nguyên chất",
+    ],
+    nutrition: {
+      calories: "310 kcal / ly",
+      protein: "5.8g",
+      carbs: "26g",
+      fat: "20g",
+      fiber: "1.1g",
+      notes: "Không cồn, phù hợp cho sinh viên mọi lứa tuổi.",
+    },
+    storageInstructions:
+      "Luôn bảo quản lạnh ở 2–5°C. Lấy ra khỏi tủ lạnh thưởng thức ngay để cảm nhận độ mát lạnh tan chảy.",
+    shelfLife: "3 ngày trong ngăn mát tủ lạnh",
+    image: "/images/products/pastry-sp03a.jpg",
+    featured: true,
+    tags: ["Best-seller", "Không cồn"],
+  },
+  {
+    id: "SP03b",
+    slug: "tiramisu-mix-qua",
+    name: "Tiramisu mix quả",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 64000,
+    unit: "ly (150–180ml)",
+    orderType: "preorder",
+    badge: "Pre-order",
+    priceNote: "Đặt trước để chọn vị dâu tây / xoài / việt quất",
+    shortDescription:
+      "Sự kết hợp tươi mới giữa kem Mascarpone béo nhẹ và tầng sốt trái cây chua ngọt thanh mát, giải ngấy hoàn hảo.",
+    ingredients: [
+      "Phô mai Mascarpone & Whipping cream",
+      "Cốt bánh bông lan mềm mịn",
+      "Trái cây tươi (dâu tây/xoài/việt quất) & sốt trái cây nhà nấu",
+      "Đường thô & tinh chất vani",
+    ],
+    nutrition: {
+      calories: "295 kcal / ly",
+      protein: "5.4g",
+      carbs: "30g",
+      fat: "17g",
+      fiber: "1.8g",
+      notes: "Ít ngọt hơn tiramisu cacao, nhiều vitamin C từ trái cây tươi.",
+    },
+    storageInstructions:
+      "Bảo quản ngăn mát tủ lạnh (2–5°C), đậy kín nắp ly để không ám mùi thực phẩm khác.",
+    shelfLife: "2 ngày trong ngăn mát tủ lạnh",
+    image: "/images/products/pastry-sp03b.jpg",
+    tags: ["Pre-order", "Tươi mát"],
+  },
+  {
+    id: "SP04",
+    slug: "butter-tteok",
+    name: "Butter Tteok",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 12000,
+    unit: "miếng",
+    orderType: "set",
+    badge: "Bán theo set",
+    priceNote: "Bán theo set (tối thiểu 4–6 miếng/set)",
+    shortDescription:
+      "Bánh gạo nướng bơ Hàn Quốc vỏ ngoài giòn nhẹ thơm lừng mùi bơ sữa, bên trong dẻo dai mềm ẩm cực cuốn.",
+    ingredients: [
+      "Bột nếp Thái & bột gạo dẻo",
+      "Bơ lạt Anchor cao cấp",
+      "Sữa tươi nguyên kem & sữa đặc",
+      "Trứng gà & đường cát mịn",
+    ],
+    nutrition: {
+      calories: "145 kcal / miếng",
+      protein: "2.4g",
+      carbs: "20g",
+      fat: "6.2g",
+      fiber: "0.4g",
+      notes: "Snack học bài siêu dính, không chất bảo quản.",
+    },
+    storageInstructions:
+      "Để hộp kín ở nhiệt độ phòng trong 2 ngày hoặc ngăn mát 5 ngày. Nướng lại 2–3 phút ở 165°C trước khi ăn để vỏ giòn thơm.",
+    shelfLife: "2 ngày nhiệt độ phòng • 5 ngày ngăn mát",
+    image: "/images/products/pastry-sp04.jpg",
+    tags: ["Trending", "Bán theo set"],
+  },
+  {
+    id: "SP05",
+    slug: "banh-bong-lan-trung-muoi-cha-bong",
+    name: "Bánh bông lan trứng muối chà bông (1/6)",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 50000,
+    unit: "hộp mini (1/6 khuôn)",
+    orderType: "daily",
+    badge: "Bán hàng ngày",
+    priceNote: "Có nhận đặt cả khuôn 20x20cm: 290.000đ",
+    shortDescription:
+      "Cốt bánh bông lan xốp mịn, phủ đẫm sốt dầu trứng béo ngậy, sốt phô mai tan chảy, chà bông gà thơm và trứng muối nướng bùi.",
+    ingredients: [
+      "Cốt bánh bông lan bơ sữa",
+      "Trứng muối nướng rượu mai quế lộ",
+      "Chà bông heo/gà loại 1",
+      "Sốt dầu trứng & sốt phô mai nhà làm",
+    ],
+    nutrition: {
+      calories: "340 kcal / hộp mini",
+      protein: "11.5g",
+      carbs: "32g",
+      fat: "18.5g",
+      fiber: "0.8g",
+      notes: "Sốt tươi tự đánh mỗi ngày, không chất ổn định công nghiệp.",
+    },
+    storageInstructions:
+      "Dùng ngon nhất trong ngày. Bảo quản ngăn mát tủ lạnh, nên ăn trong 2 ngày để sốt giữ độ mịn mượt.",
+    shelfLife: "Trong ngày ở nhiệt độ phòng • 2–3 ngày ngăn mát",
+    image: "/images/products/pastry-sp05.png",
+    featured: true,
+    tags: ["Best-seller", "Đậm đà"],
+  },
+  {
+    id: "SP06",
+    slug: "brownie",
+    name: "Brownie",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 32000,
+    unit: "miếng (1/9 khuôn 20x20)",
+    orderType: "daily",
+    badge: "Bán hàng ngày",
+    priceNote: "Có nhận đặt cả khuôn 20x20cm: 280.000đ",
+    shortDescription:
+      "Fudgy Brownie đậm đặc vị socola đen 70%, lớp mặt nứt nhẹ giòn mỏng, bên trong ẩm dẻo đậm vị cacao.",
+    ingredients: [
+      "Socola đen nguyên chất 70%",
+      "Bơ lạt & bột cacao Hà Lan",
+      "Trứng gà tươi & đường nâu",
+      "Bột mì số 8 & chút muối biển",
+    ],
+    nutrition: {
+      calories: "285 kcal / miếng",
+      protein: "4.2g",
+      carbs: "31g",
+      fat: "16g",
+      fiber: "2.5g",
+      notes: "Giàu chất chống oxy hóa từ socola đen thật, giảm đường 20%.",
+    },
+    storageInstructions:
+      "Đựng hộp kín ở nhiệt độ phòng 3 ngày hoặc ngăn mát 7 ngày. Hâm nóng 15 giây lò vi sóng nếu thích ăn kiểu tan chảy.",
+    shelfLife: "3 ngày nhiệt độ phòng • 7 ngày ngăn mát",
+    image: "/images/products/pastry-sp06.png",
+    tags: ["Đậm socola", "Fudgy"],
+  },
+  {
+    id: "SP07",
+    slug: "banh-quy-chu-hy",
+    name: "Bánh quy chữ Hỷ",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 9000,
+    unit: "chiếc",
+    orderType: "set",
+    badge: "Bán theo set",
+    priceNote: "Bán theo set (từ 6 hoặc 10 chiếc, phù hợp tặng bạn bè/sự kiện)",
+    shortDescription:
+      "Bánh quy bơ giòn tan tạo hình chữ Hỷ xinh xắn mang ý nghĩa may mắn, thơm dịu hương bơ sữa và vani.",
+    ingredients: [
+      "Bơ lạt nguyên chất",
+      "Bột mì làm bánh quy",
+      "Đường bột & lòng đỏ trứng",
+      "Tinh chất vani & bột tạo màu tự nhiên (dâu/củ dền)",
+    ],
+    nutrition: {
+      calories: "75 kcal / chiếc",
+      protein: "1.1g",
+      carbs: "9.5g",
+      fat: "3.6g",
+      fiber: "0.3g",
+      notes: "Tạo màu tự nhiên từ bột dâu/củ dền, an toàn cho sức khỏe.",
+    },
+    storageInstructions:
+      "Bảo quản trong túi/hũ kín gió ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp.",
+    shelfLife: "14 ngày ở nhiệt độ phòng",
+    image: "/images/products/pastry-sp07.jpg",
+    tags: ["Quà tặng", "Bán theo set"],
+  },
+  {
+    id: "SP08",
+    slug: "crinkle-cookies",
+    name: "Crinkle Cookies",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 10000,
+    unit: "chiếc",
+    orderType: "set",
+    badge: "Bán theo set",
+    priceNote: "Bán theo set (từ 5 chiếc trở lên)",
+    shortDescription:
+      "Bánh quy nứt phủ đường bột tuyết trắng bên ngoài, bên trong mềm ẩm như brownie tan ngay trong miệng.",
+    ingredients: [
+      "Bột cacao nguyên chất",
+      "Đường bột phủ & đường cát",
+      "Bơ lạt & trứng gà",
+      "Bột mì & tinh chất vani",
+    ],
+    nutrition: {
+      calories: "95 kcal / chiếc",
+      protein: "1.5g",
+      carbs: "14g",
+      fat: "3.8g",
+      fiber: "0.8g",
+      notes: "Mềm ẩm kiểu cookie brownie, vị cacao đậm đà.",
+    },
+    storageInstructions:
+      "Đậy kín hộp ở nơi khô thoáng, tránh ẩm để lớp đường tuyết không bị chảy.",
+    shelfLife: "7 ngày ở nhiệt độ phòng • 14 ngày ngăn mát",
+    image: "/images/products/pastry-sp08.jpg",
+    tags: ["Bán theo set", "Xinh xắn"],
+  },
+  {
+    id: "SP09",
+    slug: "cookies-socola-chip-oc-cho",
+    name: "Cookies socola chip (có óc chó)",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 15000,
+    unit: "chiếc cỡ vừa",
+    orderType: "daily",
+    badge: "Bán hàng ngày",
+    shortDescription:
+      "Bánh quy mềm kiểu Mỹ viền giòn ruột dẻo, ngập tràn socola chip đắng nhẹ và hạt óc chó rang thơm bùi.",
+    ingredients: [
+      "Bơ nâu (Brown butter) & đường nâu",
+      "Socola chip đen bán ngọt",
+      "Hạt óc chó Mỹ rang giòn",
+      "Bột mì, trứng gà & muối biển",
+    ],
+    nutrition: {
+      calories: "175 kcal / chiếc",
+      protein: "3.1g",
+      carbs: "20g",
+      fat: "9.4g",
+      fiber: "1.3g",
+      notes: "Có hạt óc chó giàu Omega-3, rất hợp nhâm nhi khi ôn thi.",
+    },
+    storageInstructions:
+      "Bảo quản hộp kín ở nhiệt độ phòng. Có thể quay nhẹ lò vi sóng 10 giây để socola chip chảy mềm.",
+    shelfLife: "7 ngày nhiệt độ phòng • 14 ngày ngăn mát",
+    image: "/images/products/pastry-sp09.jpg",
+    featured: true,
+    tags: ["Best-seller", "Có hạt óc chó"],
+  },
+  {
+    id: "SP10",
+    slug: "banh-mi-nhan-kem",
+    name: "Bánh mì nhân kem",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 20000,
+    unit: "chiếc",
+    orderType: "daily",
+    badge: "Bán hàng ngày",
+    shortDescription:
+      "Vỏ bánh mì brioche mềm dai như mây, bên trong bơm đầy nhân kem custard vani mát lạnh, ngọt dịu nhẹ nhàng.",
+    ingredients: [
+      "Bột mì làm bánh mì cao cấp",
+      "Sữa tươi, bơ lạt & trứng gà",
+      "Nhân kem custard vani tươi",
+      "Đường bột rắc mặt",
+    ],
+    nutrition: {
+      calories: "250 kcal / chiếc",
+      protein: "6.0g",
+      carbs: "34g",
+      fat: "9.8g",
+      fiber: "1.1g",
+      notes: "Bữa sáng hoặc bữa xế gọn nhẹ, đủ năng lượng lên giảng đường.",
+    },
+    storageInstructions:
+      "Bảo quản ngăn mát tủ lạnh để giữ nhân kem tươi mát. Dùng ngon nhất trong 24–48 giờ.",
+    shelfLife: "2 ngày trong ngăn mát tủ lạnh",
+    image: "/images/products/pastry-sp10.jpg",
+    tags: ["Bữa sáng", "Mềm mịn"],
+  },
+  {
+    id: "SP11",
+    slug: "banh-flan",
+    name: "Bánh Flan",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 17000,
+    unit: "hũ (100ml)",
+    orderType: "daily",
+    badge: "Bán hàng ngày",
+    shortDescription:
+      "Bánh flan hấp chuẩn nhiệt độ mịn mượt không rỗ, thơm mùi trứng sữa tươi và lớp caramel nâu hổ phách đắng nhẹ.",
+    ingredients: [
+      "Trứng gà tươi chọn lọc",
+      "Sữa tươi nguyên kem & sữa đặc",
+      "Đường thắng caramel nguyên chất",
+      "Tinh chất vani tự nhiên",
+    ],
+    nutrition: {
+      calories: "155 kcal / hũ",
+      protein: "5.2g",
+      carbs: "18g",
+      fat: "6.8g",
+      fiber: "0g",
+      notes: "Giàu đạm từ trứng sữa, dễ tiêu hóa, giải nhiệt mùa hè.",
+    },
+    storageInstructions:
+      "Bảo quản lạnh ở 2–5°C, đậy kín nắp hũ. Ngon hơn khi ăn lạnh hoặc thêm chút đá bào & cà phê.",
+    shelfLife: "4 ngày trong ngăn mát tủ lạnh",
+    image: "/images/products/pastry-sp11.jpg",
+    tags: ["Mát lạnh", "Giá sinh viên"],
+  },
+  {
+    id: "SP12",
+    slug: "choco-bomb",
+    name: "Choco Bomb",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 58000,
+    unit: "viên (6–7cm)",
+    orderType: "preorder",
+    badge: "Pre-order",
+    priceNote: "Đặt trước 1–2 ngày • Kèm hướng dẫn pha sữa nóng siêu chill",
+    shortDescription:
+      "Quả cầu socola Bỉ 6–7cm chứa đầy bột cacao nguyên chất và kẹo dẻo marshmallow; thả vào sữa nóng sẽ tan bung cực mãn nhãn.",
+    ingredients: [
+      "Vỏ socola Bỉ tempered bóng mịn",
+      "Bột cacao nguyên chất & bột sữa",
+      "Kẹo dẻo Marshmallow mini",
+      "Hạt cốm trang trí (sprinkles)",
+    ],
+    nutrition: {
+      calories: "290 kcal / viên",
+      protein: "4.0g",
+      carbs: "36g",
+      fat: "15g",
+      fiber: "2.2g",
+      notes: "Món quà cực kỳ ấn tượng để tặng crush hoặc bạn thân.",
+    },
+    storageInstructions:
+      "Bảo quản nơi khô mát dưới 22°C hoặc ngăn mát tủ lạnh. Tránh nhiệt độ cao làm chảy vỏ socola.",
+    shelfLife: "14 ngày ở ngăn mát tủ lạnh",
+    image: "/images/products/pastry-sp12.jpg",
+    tags: ["Pre-order", "Quà tặng hot"],
+  },
+  {
+    id: "SP13",
+    slug: "sua-bap-thach-la-dua",
+    name: "Sữa bắp thạch lá dứa (full topping)",
+    category: "banh-ngot",
+    categoryLabel: "Bánh ngọt",
+    price: 26000,
+    unit: "ly (250ml)",
+    orderType: "daily",
+    badge: "Bán hàng ngày",
+    shortDescription:
+      "Sữa bắp Mỹ nấu tươi mỗi sáng sánh mịn thơm ngọt tự nhiên, kết hợp thạch lá dứa giòn sần sật full topping mát lành.",
+    ingredients: [
+      "Bắp Mỹ tươi nguyên hạt",
+      "Sữa tươi không đường & nước cốt dừa nhẹ",
+      "Lá dứa tươi xay lấy nước cốt",
+      "Bột rau câu giòn & đường phèn thanh",
+    ],
+    nutrition: {
+      calories: "165 kcal / ly",
+      protein: "4.2g",
+      carbs: "26g",
+      fat: "4.8g",
+      fiber: "2.1g",
+      notes: "Nấu hoàn toàn từ bắp tươi và đường phèn, không hương liệu.",
+    },
+    storageInstructions:
+      "Luôn giữ lạnh 2–5°C. Lắc đều trước khi uống để hòa quyện phần sữa bắp và thạch lá dứa.",
+    shelfLife: "2 ngày trong ngăn mát tủ lạnh",
+    image: "/images/products/pastry-sp13.jpg",
+    tags: ["Đồ uống", "Thanh mát"],
+  },
+
+  // ==================================================
+  // BÁNH HẠT DINH DƯỠNG (NUTRITIOUS NUT-CAKE) - 6 MÓN (PRE-ORDER)
+  // ==================================================
+  {
+    id: "BH01",
+    slug: "banh-no-gao-lut-mix-hat-dinh-duong",
+    name: "Bánh Nổ Gạo Lứt Mix Hạt Dinh Dưỡng",
+    category: "banh-hat",
+    categoryLabel: "Bánh hạt dinh dưỡng",
+    price: 130000,
+    unit: "gói 500g",
+    orderType: "preorder",
+    badge: "Pre-order",
+    priceNote: "Đặt trước • Không đường • Không chất bảo quản",
+    shortDescription:
+      "Bánh nổ gạo lứt giòn xốp kết hợp 70% hạt dinh dưỡng cao cấp (hạnh nhân lát, hạnh nhân hạt, hạt điều, hạt bí xanh, mè), ngọt thanh tự nhiên từ mật ong và mạch nha.",
+    ingredients: [
+      "Hạt dinh dưỡng 70% (hạnh nhân lát, hạnh nhân hạt, hạt điều, hạt bí xanh, mè)",
+      "Cốm gạo lứt 24%",
+      "Mật ong nguyên chất",
+      "Mạch nha & muối",
+    ],
+    nutrition: {
+      calories: "145 kcal / khẩu phần 30g",
+      protein: "4.6g",
+      carbs: "12.5g",
+      fat: "8.4g",
+      fiber: "2.7g",
+      notes: "Không đường tinh luyện, không chất bảo quản — chuẩn eat-clean.",
+    },
+    storageInstructions:
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nguồn nhiệt nóng. Có thể bảo quản ở ngăn mát tủ lạnh.",
+    shelfLife: "6 tháng",
+    distributor:
+      "Đóng gói và phân phối tại Công ty TNHH TM Cường Linh VNA (ĐC: 15B/75 đường Trần Thái Tông, P. Nam Định, T. Ninh Bình — Liên hệ: 0914 840 119)",
+    packagingDetails: "Gói 500g tiện lợi, giữ độ giòn lâu",
+    image: "/images/products/nut-1.jpeg",
+    featured: true,
+    tags: ["Pre-order", "Eat-clean", "70% Hạt dinh dưỡng"],
+  },
+  {
+    id: "BH02",
+    slug: "banh-thuyen-gao-lut-mix-hat",
+    name: "Bánh Thuyền Gạo Lứt Mix Hạt",
+    category: "banh-hat",
+    categoryLabel: "Bánh hạt dinh dưỡng",
+    price: 120000,
+    unit: "gói 400g",
+    orderType: "preorder",
+    badge: "Pre-order",
+    priceNote: "Đặt trước • Không đường • Không chất bảo quản",
+    shortDescription:
+      "Đế bánh thuyền gạo lứt giòn tan ôm trọn hạnh nhân hạt, hạt điều, bí xanh và mè rang thơm bùi, kết dính tự nhiên bằng mật ong và mạch nha.",
+    ingredients: [
+      "Gạo lứt",
+      "Hạnh nhân hạt, hạt điều, hạt bí xanh, mè",
+      "Mật ong nguyên chất",
+      "Mạch nha & muối",
+    ],
+    nutrition: {
+      calories: "140 kcal / khẩu phần 30g",
+      protein: "4.1g",
+      carbs: "14g",
+      fat: "7.6g",
+      fiber: "2.4g",
+      notes: "Không đường tinh luyện, không chất bảo quản, giàu năng lượng sạch.",
+    },
+    storageInstructions:
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nguồn nhiệt nóng. Có thể bảo quản ở ngăn mát tủ lạnh.",
+    shelfLife: "6 tháng",
+    distributor:
+      "Đóng gói và phân phối tại Công ty TNHH TM Cường Linh VNA (ĐC: 15B/75 đường Trần Thái Tông, P. Nam Định, T. Ninh Bình — Liên hệ: 0914 840 119)",
+    packagingDetails: "Gói 400g đóng gói riêng từng chiếc sạch sẽ",
+    image: "/images/products/nut-2.jpeg",
+    tags: ["Pre-order", "Healthy", "Không đường"],
+  },
+  {
+    id: "BH03",
+    slug: "thanh-gao-lut-ngu-coc-rong-bien",
+    name: "Thanh Gạo Lứt Ngũ Cốc Rong Biển",
+    category: "banh-hat",
+    categoryLabel: "Bánh hạt dinh dưỡng",
+    price: 120000,
+    unit: "gói 500g",
+    orderType: "preorder",
+    badge: "Pre-order",
+    priceNote: "Đặt trước • Không đường • Không chất bảo quản",
+    shortDescription:
+      "Thanh gạo lứt 38% giòn rụm mix 44% ngũ cốc (bí xanh, hạt điều, hạnh nhân, mè) cùng rong biển Hàn Quốc 1.5% thơm mặn dịu, siêu tiện mang lên giảng đường.",
+    ingredients: [
+      "Ngũ cốc 44% (hạt bí xanh, hạt điều, hạnh nhân, mè)",
+      "Gạo lứt 38%",
+      "Mật ong & mạch nha",
+      "Rong biển Hàn Quốc 1.5% & muối",
+    ],
+    nutrition: {
+      calories: "125 kcal / thanh 28g",
+      protein: "3.9g",
+      carbs: "15.5g",
+      fat: "5.2g",
+      fiber: "2.9g",
+      notes: "Không đường, không chất bảo quản; vị rong biển Hàn Quốc lạ miệng.",
+    },
+    storageInstructions:
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nguồn nhiệt nóng. Có thể bảo quản ở ngăn mát tủ lạnh.",
+    shelfLife: "6 tháng",
+    distributor:
+      "Đóng gói và phân phối tại Công ty TNHH TM Cường Linh VNA (ĐC: 15B/75 đường Trần Thái Tông, P. Nam Định, T. Ninh Bình — Liên hệ: 0914 840 119)",
+    packagingDetails: "Gói 500g gồm các thanh đóng gói lẻ tiện lợi",
+    image: "/images/products/nut-3.jpeg",
+    featured: true,
+    tags: ["Pre-order", "Rong biển Hàn Quốc", "Eat-clean"],
+  },
+  {
+    id: "BH04",
+    slug: "banh-thuyen-gao-lut-mix-hat-dieu",
+    name: "Bánh Thuyền Gạo Lứt Mix Hạt Điều",
+    category: "banh-hat",
+    categoryLabel: "Bánh hạt dinh dưỡng",
+    price: 120000,
+    unit: "gói 400g",
+    orderType: "preorder",
+    badge: "Pre-order",
+    priceNote: "Đặt trước • Không đường • Không chất bảo quản",
+    shortDescription:
+      "Bánh thuyền gạo lứt bổ sung yến mạch giàu chất xơ cùng hạt điều béo bùi, hạnh nhân, bí xanh và mè rang vàng ươm.",
+    ingredients: [
+      "Gạo lứt & yến mạch",
+      "Hạnh nhân hạt, hạt điều, hạt bí xanh, mè",
+      "Mật ong nguyên chất",
+      "Mạch nha & muối",
+    ],
+    nutrition: {
+      calories: "138 kcal / khẩu phần 30g",
+      protein: "4.3g",
+      carbs: "14.5g",
+      fat: "7.2g",
+      fiber: "2.8g",
+      notes: "Có thêm yến mạch giúp no lâu, không đường, không chất bảo quản.",
+    },
+    storageInstructions:
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nguồn nhiệt nóng. Có thể bảo quản ở ngăn mát tủ lạnh.",
+    shelfLife: "6 tháng",
+    distributor:
+      "Đóng gói và phân phối tại Công ty TNHH TM Cường Linh VNA (ĐC: 15B/75 đường Trần Thái Tông, P. Nam Định, T. Ninh Bình — Liên hệ: 0914 840 119)",
+    packagingDetails: "Gói 400g đóng gói kín giữ trọn độ giòn",
+    image: "/images/products/nut-4.jpeg",
+    tags: ["Pre-order", "Yến mạch", "Không đường"],
+  },
+  {
+    id: "BH05",
+    slug: "banh-thuyen-mix-hat-dinh-duong",
+    name: "Bánh Thuyền Mix Hạt Dinh Dưỡng",
+    category: "banh-hat",
+    categoryLabel: "Bánh hạt dinh dưỡng",
+    price: 180000,
+    unit: "gói 500g",
+    orderType: "preorder",
+    badge: "Pre-order",
+    priceNote: "Đặt trước • Không đường • Không chất bảo quản",
+    shortDescription:
+      "Đầy ắp hạnh nhân nguyên hạt, hạnh nhân lát, hạt điều, bí xanh và mè rang thơm lừng, phủ mật ong mạch nha dịu nhẹ tốt cho trí nhớ mùa thi.",
+    ingredients: [
+      "Hạt hạnh nhân, hạnh nhân lát",
+      "Hạt điều, hạt bí xanh, mè",
+      "Mật ong nguyên chất",
+      "Mạch nha & muối",
+    ],
+    nutrition: {
+      calories: "155 kcal / khẩu phần 30g",
+      protein: "5.1g",
+      carbs: "10.5g",
+      fat: "10.2g",
+      fiber: "2.6g",
+      notes: "Full hạt cao cấp, không đường tinh luyện, không chất bảo quản.",
+    },
+    storageInstructions:
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nguồn nhiệt nóng. Có thể bảo quản ở ngăn mát tủ lạnh.",
+    shelfLife: "6 tháng",
+    distributor:
+      "Đóng gói và phân phối tại Công ty TNHH TM Cường Linh VNA (ĐC: 15B/75 đường Trần Thái Tông, P. Nam Định, T. Ninh Bình — Liên hệ: 0914 840 119)",
+    packagingDetails: "Gói 500g hút ẩm, bảo quản tiện lợi",
+    image: "/images/products/nut-5.jpeg",
+    featured: true,
+    tags: ["Pre-order", "Full hạt", "Không đường"],
+  },
+  {
+    id: "BH06",
+    slug: "rong-bien-kep-hat-dinh-duong",
+    name: "Rong Biển Kẹp Hạt Dinh Dưỡng",
+    category: "banh-hat",
+    categoryLabel: "Bánh hạt dinh dưỡng",
+    price: 180000,
+    unit: "gói 500g",
+    orderType: "preorder",
+    badge: "Pre-order",
+    priceNote: "Đặt trước • Không đường • Không chất bảo quản",
+    shortDescription:
+      "Lá rong biển Hàn Quốc giòn tan kẹp đầy hạnh nhân lát, hạt điều, hạt bí xanh, mè và gạo lứt rang thơm bùi, đậm vị tự nhiên cực cuốn.",
+    ingredients: [
+      "Lá rong biển Hàn Quốc",
+      "Hạnh nhân lát",
+      "Hạt điều",
+      "Hạt bí xanh",
+      "Mè",
+      "Gạo lứt",
+    ],
+    nutrition: {
+      calories: "135 kcal / khẩu phần 30g",
+      protein: "4.8g",
+      carbs: "9.8g",
+      fat: "8.6g",
+      fiber: "2.5g",
+      notes: "Giàu khoáng chất từ rong biển & chất béo tốt từ các loại hạt, không chất bảo quản.",
+    },
+    storageInstructions:
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nguồn nhiệt nóng. Có thể bảo quản ở ngăn mát tủ lạnh.",
+    shelfLife: "6 tháng",
+    distributor:
+      "Đóng gói và phân phối tại Công ty TNHH TM Cường Linh VNA (ĐC: 15B/75 đường Trần Thái Tông, P. Nam Định, T. Ninh Bình — Liên hệ: 0914 840 119)",
+    packagingDetails: "Gói 500g đóng gói kín giữ độ giòn rụm",
+    image: "/images/products/nut-6.jpg",
+    featured: true,
+    tags: ["Pre-order", "Rong biển Hàn Quốc", "Eat-clean"],
+  },
+];
+
+// ==================================================
+// COMBO TIẾT KIỆM & SET QUÀ TẶNG
+// ==================================================
+export const COMBOS: ComboPackage[] = [
+  {
+    id: "CB01",
+    slug: "combo-on-thi-tinh-tao",
+    name: "Combo Ôn Thi Tỉnh Táo",
+    subtitle: "Nạp năng lượng học bài xuyên đêm cùng hội bạn",
+    price: 99000,
+    originalPrice: 123000,
+    badge: "Tiết kiệm 20%",
+    description:
+      "Gồm 1 Tiramisu truyền thống + 2 Bánh tart trứng + 1 Sữa bắp thạch lá dứa + 1 Cookies socola chip óc chó.",
+    itemsIncluded: [
+      "1 ly Tiramisu truyền thống (SP03a)",
+      "2 chiếc Bánh tart trứng truyền thống (SP02a)",
+      "1 ly Sữa bắp thạch lá dứa 250ml (SP13)",
+      "1 chiếc Cookies socola chip óc chó (SP09)",
+    ],
+    image: "/images/products/cb01-combo-on-thi.svg",
+  },
+  {
+    id: "CB02",
+    slug: "combo-eat-clean-ulsa",
+    name: "Combo Eat-Clean Sinh Viên",
+    subtitle: "Nhâm nhi healthy không lo tăng cân",
+    price: 225000,
+    originalPrice: 250000,
+    badge: "Tiết kiệm 10%",
+    description:
+      "Bộ đôi bánh hạt dinh dưỡng bán chạy nhất: Bánh Nổ Gạo Lứt Mix Hạt (500g) + Thanh Gạo Lứt Ngũ Cốc Rong Biển (500g).",
+    itemsIncluded: [
+      "1 gói Bánh Nổ Gạo Lứt Mix Hạt Dinh Dưỡng 500g (BH01)",
+      "1 gói Thanh Gạo Lứt Ngũ Cốc Rong Biển 500g (BH03)",
+    ],
+    image: "/images/products/cb02-combo-eat-clean.svg",
+  },
+  {
+    id: "CB03",
+    slug: "set-qua-tang-virgo-sweet",
+    name: "Set Quà Tặng Virgo Sweet Box",
+    subtitle: "Hộp quà pastel kèm thiệp viết tay miễn phí",
+    price: 236000,
+    originalPrice: 262000,
+    badge: "Best Gift • Tiết kiệm 10%",
+    description:
+      "Hộp quà xinh xắn mix bánh ngọt và bánh hạt: 1 gói Bánh Thuyền Mix Hạt Dinh Dưỡng (500g) + 2 Brownie + 2 Bánh quy chữ Hỷ.",
+    itemsIncluded: [
+      "1 gói Bánh Thuyền Mix Hạt Dinh Dưỡng 500g (BH05)",
+      "2 miếng Brownie đậm socola (SP06)",
+      "2 chiếc Bánh quy chữ Hỷ (SP07)",
+    ],
+    image: "/images/products/cb03-set-qua-tang.svg",
+  },
+];
+
+// ==================================================
+// ĐÁNH GIÁ TỪ SINH VIÊN ULSA
+// ==================================================
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    id: "T01",
+    name: "Nguyễn Thái Hải",
+    major: "D20 Tài chính ngân hàng — ULSA",
+    avatarText: "TH",
+    avatarImage: "/images/avatars/avatar-t01.jpg",
+    rating: 5,
+    productPurchased: "Rong Biển Kẹp Hạt Dinh Dưỡng",
+    comment:
+      "Bánh ngon đỉnh cao thật sự! Hương vị rất vừa miệng, ăn một lần là ấn tượng ngay. Chắc chắn sẽ còn quay lại ủng hộ dài dài!",
+  },
+  {
+    id: "T02",
+    name: "Nguyễn Tiến Đạt",
+    major: "D20 Bảo hiểm tài chính — ULSA",
+    avatarText: "TĐ",
+    avatarImage: "/images/avatars/avatar-t02.jpg",
+    rating: 5,
+    productPurchased: "Bánh mì nhân kem",
+    comment:
+      "Bánh rất ngon và chất lượng! Cá nhân anh có gu ăn nhạt nên nếu giảm độ ngọt thêm một chút nữa thì sẽ hoàn hảo tuyệt đối luôn.",
+  },
+  {
+    id: "T03",
+    name: "Nguyễn Thị Thùy Dương",
+    major: "D22 Tài chính ngân hàng — ULSA",
+    avatarText: "TD",
+    avatarImage: "/images/avatars/avatar-t03.jpg",
+    rating: 5,
+    productPurchased: "Cookie Socola & Bánh bò thốt nốt",
+    comment:
+      "Trước mình có thử bánh cookie với bánh bò thốt nốt bên bạn. Cookie ngon, vị socola đậm đà nên bạn mình ăn cùng cũng khen nhiều lắm. Còn bánh bò thốt nốt thì siêu ngon luôn, lần đầu ăn mà ấn tượng thật sự!",
+  },
+  {
+    id: "T04",
+    name: "Dương Minh Huyền",
+    major: "D20 Kế toán — ULSA",
+    avatarText: "MH",
+    avatarImage: "/images/avatars/avatar-t04.jpg",
+    rating: 5,
+    productPurchased: "Brownie & Tiramisu",
+    comment:
+      "Bánh ăn siêu ngon, ngọt vừa phải nè lần sau sẽ ủng hộ e thêm nha🤟🏻😋",
+  },
+  {
+    id: "T05",
+    name: "Đỗ Thành Đạt",
+    major: "D21 Hệ thống thông tin quản lí — ULSA",
+    avatarText: "TĐ",
+    avatarImage: "/images/avatars/avatar-t05.jpg",
+    rating: 5,
+    productPurchased: "Bánh bò thốt nốt & Butter Tteok",
+    comment:
+      "Bánh rất ngon, độ ngọt vừa phải không bị gắt. Mình cực kỳ thích cảm giác lúc xé bánh ra, cốt bánh mềm ăn rất đã. Nói chung là quá ưng luôn!",
+  },
+];
+
+export function formatVND(amount: number): string {
+  return amount.toLocaleString("vi-VN") + "đ";
+}
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return PRODUCTS.find((p) => p.slug === slug);
+}
+
+export function getRelatedProducts(product: Product, limit = 4): Product[] {
+  const sameCategory = PRODUCTS.filter(
+    (p) => p.category === product.category && p.id !== product.id
+  );
+  const others = PRODUCTS.filter(
+    (p) => p.category !== product.category && p.id !== product.id
+  );
+  return [...sameCategory, ...others].slice(0, limit);
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9DB" />
+      <stop offset="100%" stop-color="#FFEC99" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#4A3525" flood-opacity="0.10" />
+    </filter>
+  </defs>
+  <rect width="600" height="480" rx="32" fill="url(#bg)" />
+  <circle cx="90" cy="85" r="42" fill="#FFFFFF" fill-opacity="0.45" />
+  <circle cx="515" cy="390" r="64" fill="#FFFFFF" fill-opacity="0.35" />
+  <circle cx="500" cy="95" r="18" fill="#FFFFFF" fill-opacity="0.55" />
+  <circle cx="115" cy="385" r="22" fill="#FFFFFF" fill-opacity="0.45" />
+
+  <!-- Center Plate / Card (centered within 480x480 safe square) -->
+  <circle cx="300" cy="215" r="98" fill="#FFFFFF" fill-opacity="0.88" filter="url(#shadow)" />
+  <circle cx="300" cy="215" r="84" fill="none" stroke="#D97706" stroke-opacity="0.22" stroke-width="3" stroke-dasharray="8 6" />
+  <text x="300" y="236" font-size="78" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">🧈</text>
+
+  <!-- Centered Top Brand Pill (safe from corner badges & 1:1 crop) -->
+  <rect x="234" y="28" width="132" height="32" rx="16" fill="#4A3525" fill-opacity="0.88" />
+  <text x="300" y="49" font-size="13" font-weight="700" fill="#FFFBF5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">VIRGO ULSA</text>
+
+  <!-- Bottom Label (generous horizontal inset for 1:1 & 4:3) -->
+  <rect x="90" y="346" width="420" height="94" rx="24" fill="#FFFFFF" fill-opacity="0.88" filter="url(#shadow)" />
+  <text x="300" y="387" font-size="24" font-weight="800" fill="#4A3525" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Butter Tteok</text>
+  <text x="300" y="418" font-size="15" font-weight="600" fill="#D97706" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Bán theo set</text>
+</svg>

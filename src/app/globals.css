@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fffbf5;
+  --color-cream-soft: #fff6ea;
+  --color-strawberry: #ff758f;
+  --color-strawberry-soft: #ffe5ec;
+  --color-peach: #ffb5a7;
+  --color-peach-soft: #fff0eb;
+  --color-mint: #74c69d;
+  --color-mint-soft: #e6f7ee;
+  --color-matcha: #95d5b2;
+  --color-butter: #ffd166;
+  --color-butter-soft: #fff8e1;
+  --color-cocoa: #4a3525;
+  --color-cocoa-muted: #7d5a44;
+
+  --font-sans: var(--font-be-vietnam), var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-quicksand), var(--font-nunito), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fffbf5;
+    color: #4a3525;
+  }
+
+  body {
+    background-color: #fffbf5;
+    color: #4a3525;
+    font-family: var(--font-be-vietnam), var(--font-nunito), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-quicksand), var(--font-be-vietnam), system-ui, sans-serif;
+  }
+}
+
+/* Soft pastel scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff6ea;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ffb5a7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff758f;
+}
