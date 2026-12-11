@@ -162,7 +162,7 @@ export default function FaqReviewsTab() {
               type="text"
               value={majorOrClass}
               onChange={(e) => setMajorOrClass(e.target.value)}
-              placeholder="VD: K19 Quản trị nhân lực"
+              placeholder="VD: D19 Quản lí nguồn nhân lực"
               className="w-full rounded-xl border border-[#FFB5A7]/40 bg-[#FFFBF5] px-3 py-2 text-xs text-[#4A3525] focus:border-[#FF758F] focus:outline-none"
             />
           </div>
