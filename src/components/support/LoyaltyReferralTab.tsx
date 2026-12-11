@@ -397,7 +397,7 @@ export default function LoyaltyReferralTab() {
               type="text"
               value={studentId}
               onChange={(e) => setStudentId(e.target.value)}
-              placeholder="VD: K19-QTNL hoặc 2111..."
+              placeholder="VD: D19 TC-NH hoặc 2111..."
               className="w-full rounded-xl border border-[#FFB5A7]/40 bg-[#FFFBF5] px-3.5 py-2.5 text-xs text-[#4A3525] focus:border-[#FF758F] focus:outline-none"
             />
           </div>

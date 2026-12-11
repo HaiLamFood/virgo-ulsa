@@ -195,7 +195,7 @@ export const DEMO_LOYALTY: LoyaltyAccount = {
   id: "demo-loyalty-1",
   phone: "0987654321",
   student_name: "Minh Anh",
-  student_id: "ULSA-K19-042",
+  student_id: "ULSA-D19-042",
   points: 18,
   referral_code: "VIRGO-MINHANH",
   referral_count: 3,
@@ -207,7 +207,7 @@ export const DEMO_REVIEWS: CustomerReview[] = [
   {
     id: "demo-rev-1",
     customer_name: "Thảo Nhi",
-    major_or_class: "K19 Quản trị nhân lực ULSA",
+    major_or_class: "D19 Quản lí nguồn nhân lực ULSA",
     product_name: "Bánh bò thốt nốt (kèm sốt cốt dừa 50ml)",
     rating: 5,
     comment:
