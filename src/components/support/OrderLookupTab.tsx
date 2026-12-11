@@ -123,30 +123,6 @@ export default function OrderLookupTab({
             {loading ? "Đang tìm..." : "Tra cứu ngay"}
           </button>
         </form>
-
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#7D5A44]">
-          <span>Thử nhanh:</span>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("VU-1024");
-              runSearch("VU-1024");
-            }}
-            className="rounded-full bg-[#FFE5EC] px-3 py-1 font-semibold text-[#C9184A] hover:bg-[#FF758F] hover:text-white"
-          >
-            VU-1024
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("0912345678");
-              runSearch("0912345678");
-            }}
-            className="rounded-full bg-[#FFF6EA] px-3 py-1 font-semibold text-[#4A3525] hover:bg-[#FFE5EC]"
-          >
-            0912345678
-          </button>
-        </div>
       </div>
 
       {/* Error banner */}
