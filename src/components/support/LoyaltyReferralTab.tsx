@@ -205,17 +205,6 @@ export default function LoyaltyReferralTab() {
               Kiểm tra
             </button>
           </form>
-
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("0987654321");
-              lookupAccount("0987654321");
-            }}
-            className="mt-2 text-[11px] font-semibold text-[#FF758F] hover:underline"
-          >
-            Xem thử tài khoản mẫu: 0987654321
-          </button>
         </div>
 
         {/* Account Card */}
