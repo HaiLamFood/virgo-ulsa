@@ -283,7 +283,7 @@ export default function AdminCskhPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Nhập ADMIN_CSKH_PASSWORD..."
+                  placeholder="Nhập mật khẩu quản trị..."
                   className="w-full rounded-xl border border-[#FFB5A7]/50 bg-[#FFFBF5] px-4 py-2.5 text-sm focus:border-[#FF758F] focus:outline-none"
                 />
               </div>
@@ -295,11 +295,6 @@ export default function AdminCskhPage() {
                 {loggingIn ? "Đang xác thực..." : "Đăng nhập Admin"}
               </button>
             </form>
-
-            <p className="mt-4 text-center text-[11px] text-[#7D5A44]">
-              Mật khẩu mặc định khi chưa cấu hình env:{" "}
-              <code>virgo-ulsa-admin-2026</code>
-            </p>
           </div>
         ) : (
           <div className="space-y-6">
