@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: "Câu chuyện", href: "/#story" },
   { label: "Đánh giá", href: "/#reviews" },
   { label: "Đặt hàng", href: "/#order-guide" },
+  { label: "Chăm sóc KH", href: "/cham-soc-khach-hang" },
 ];
 
 export default function Navbar() {

@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro, Nunito, Quicksand } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
+import SupportChatWidget from "@/components/support/SupportChatWidget";
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
@@ -45,6 +46,7 @@ export default function RootLayout({
         <CartProvider>
           {children}
           <CartDrawer />
+          <SupportChatWidget />
         </CartProvider>
       </body>
     </html>

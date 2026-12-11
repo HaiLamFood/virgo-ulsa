@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Gift, Sparkles, Star } from "lucide-react";
 import { PRODUCTS, formatVND } from "@/data/products";
+import ImageWatermark from "@/components/ImageWatermark";
 
 export default function HeroSection() {
   const showcaseProducts = PRODUCTS.filter((p) => p.featured).slice(0, 4);
@@ -95,6 +96,7 @@ export default function HeroSection() {
                           : "object-cover"
                       }`}
                     />
+                    <ImageWatermark compact />
                     <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-[#4A3525] backdrop-blur-xs">
                       <Star className="h-3 w-3 fill-[#FFD166] text-[#FFD166]" />
                       Best-seller

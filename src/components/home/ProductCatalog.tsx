@@ -7,6 +7,7 @@ import { Check, Eye, PackageCheck, Plus, Search, Sparkles, X } from "lucide-reac
 import { PRODUCTS, formatVND } from "@/data/products";
 import { OrderType, Product, ProductCategory } from "@/types/product";
 import { useCart } from "@/context/CartContext";
+import ImageWatermark from "@/components/ImageWatermark";
 
 type CategoryFilter = "all" | ProductCategory;
 
@@ -215,6 +216,7 @@ export default function ProductCatalog() {
                           : "object-cover"
                       }`}
                     />
+                    <ImageWatermark compact />
                     <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                       <span
                         className={`rounded-full border px-2.5 py-1 text-[11px] font-bold backdrop-blur-xs ${orderStyle.className}`}

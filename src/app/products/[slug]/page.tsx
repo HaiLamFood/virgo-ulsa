@@ -19,6 +19,7 @@ import {
   getProductBySlug,
   getRelatedProducts,
 } from "@/data/products";
+import ImageWatermark from "@/components/ImageWatermark";
 import { OrderType } from "@/types/product";
 import ProductTopBar from "@/components/product/ProductTopBar";
 import {
@@ -140,12 +141,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </span>
               </div>
 
-              <div className="aspect-square w-full overflow-hidden rounded-2xl bg-white/70 p-4 flex items-center justify-center">
+              <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white/70 p-4 flex items-center justify-center">
                 <img
                   src={product.image}
                   alt={product.name}
                   className="h-full w-full object-contain transition duration-300 hover:scale-105"
                 />
+                <ImageWatermark />
               </div>
 
               {product.tags && product.tags.length > 0 && (

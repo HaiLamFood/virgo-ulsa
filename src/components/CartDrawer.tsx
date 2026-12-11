@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { CustomerOrderInfo, useCart } from "@/context/CartContext";
 import { formatVND } from "@/data/products";
+import { DELIVERY_SLOTS } from "@/lib/care-constants";
 
 const MESSENGER_URL = "https://m.me/virgoulsabakery";
 const FACEBOOK_URL = "https://www.facebook.com/virgoulsabakery";
@@ -103,6 +104,9 @@ export default function CartDrawer() {
 
   const [copied, setCopied] = useState(false);
   const [channelHint, setChannelHint] = useState<string | null>(null);
+  const [deliverySlot, setDeliverySlot] = useState(DELIVERY_SLOTS[0]);
+  const [createdOrderCode, setCreatedOrderCode] = useState<string | null>(null);
+  const [savingOrder, setSavingOrder] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -140,12 +144,82 @@ export default function CartDrawer() {
     }
   };
 
+  const saveOrderToPortal = async (): Promise<string | null> => {
+    const name = customer.name?.trim() || "";
+    const phone = customer.phone?.trim() || "";
+    const address = customer.address?.trim() || "";
+    if (!name || !phone || !address || items.length === 0) {
+      return null;
+    }
+
+    setSavingOrder(true);
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer_name: name,
+          customer_phone: phone,
+          delivery_address: address,
+          delivery_slot: deliverySlot,
+          referral_code: customer.referralCode?.trim() || "",
+          note: customer.note?.trim() || "",
+          items: items.map((item) => ({
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity,
+            image: item.image,
+          })),
+          subtotal,
+        }),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data?.order?.order_code) {
+        const code = String(data.order.order_code);
+        setCreatedOrderCode(code);
+        try {
+          const existing = JSON.parse(
+            localStorage.getItem("virgo_ulsa_orders") || "[]"
+          );
+          localStorage.setItem(
+            "virgo_ulsa_orders",
+            JSON.stringify([data.order, ...existing].slice(0, 20))
+          );
+        } catch {
+          // ignore localStorage errors
+        }
+        return code;
+      }
+      return null;
+    } catch {
+      return null;
+    } finally {
+      setSavingOrder(false);
+    }
+  };
+
   const handleSendChannel = async (channelName: string, url: string) => {
-    await handleCopyOrder();
+    const code = createdOrderCode || (await saveOrderToPortal());
+    const finalMessage = code
+      ? `Mã đơn: ${code}\nKhung giờ giao: ${deliverySlot}\n${orderText}`
+      : orderText;
+
+    try {
+      await navigator.clipboard.writeText(finalMessage);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      await handleCopyOrder();
+    }
+
     setChannelHint(
-      `Đã sao chép đơn hàng! Bạn chỉ cần dán vào khung chat ${channelName} nhé.`
+      code
+        ? `Đã lưu đơn ${code} & sao chép tin nhắn! Hãy dán vào ${channelName} nhé.`
+        : `Đã sao chép đơn hàng! Bạn chỉ cần dán vào khung chat ${channelName} nhé.`
     );
-    setTimeout(() => setChannelHint(null), 4000);
+    setTimeout(() => setChannelHint(null), 5000);
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -369,6 +443,23 @@ export default function CartDrawer() {
                   />
                 </div>
 
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-[#7D5A44]">
+                    Khung giờ nhận bánh
+                  </label>
+                  <select
+                    value={deliverySlot}
+                    onChange={(e) => setDeliverySlot(e.target.value)}
+                    className="w-full rounded-xl border border-[#FFB5A7]/40 bg-white px-3 py-2 text-xs text-[#4A3525] focus:border-[#FF758F] focus:outline-none"
+                  >
+                    {DELIVERY_SLOTS.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   <div>
                     <label className="mb-1 block text-xs font-semibold text-[#7D5A44]">
@@ -434,6 +525,21 @@ export default function CartDrawer() {
         {/* Footer Actions */}
         {items.length > 0 && (
           <div className="border-t border-[#FFB5A7]/30 bg-white px-5 py-4 space-y-3">
+            {createdOrderCode && (
+              <div className="flex items-center justify-between rounded-xl border border-[#74C69D]/50 bg-[#E6F7EE] px-3 py-2 text-xs text-[#2D6A4F]">
+                <span>
+                  Mã đơn của bạn: <strong>{createdOrderCode}</strong>
+                </span>
+                <Link
+                  href={`/cham-soc-khach-hang?tab=orders&q=${createdOrderCode}`}
+                  onClick={closeCart}
+                  className="font-bold underline hover:text-[#4A3525]"
+                >
+                  Theo dõi đơn →
+                </Link>
+              </div>
+            )}
+
             {channelHint && (
               <div className="rounded-xl bg-[#E6F7EE] px-3 py-2 text-center text-xs font-semibold text-[#2d6a4f]">
                 {channelHint}
@@ -452,11 +558,12 @@ export default function CartDrawer() {
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
+                disabled={savingOrder}
                 onClick={() => handleSendChannel("Messenger", MESSENGER_URL)}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF758F] to-[#FF8FA3] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:opacity-95"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF758F] to-[#FF8FA3] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:opacity-95 disabled:opacity-60"
               >
                 <Send className="h-4 w-4" />
-                Gửi qua Messenger
+                {savingOrder ? "Đang lưu đơn..." : "Gửi qua Messenger"}
               </button>
               <a
                 href={FACEBOOK_URL}

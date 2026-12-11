@@ -74,6 +74,22 @@ export default function Footer() {
                   Hướng dẫn đặt hàng nhanh
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/cham-soc-khach-hang"
+                  className="font-semibold text-[#FF758F] transition-colors hover:text-[#4A3525]"
+                >
+                  Trung tâm Chăm sóc Khách hàng
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/admin/cskh"
+                  className="text-xs text-[#7D5A44]/80 transition-colors hover:text-[#FF758F]"
+                >
+                  Quản trị CSKH (Dành cho tiệm)
+                </Link>
+              </li>
             </ul>
           </div>
 

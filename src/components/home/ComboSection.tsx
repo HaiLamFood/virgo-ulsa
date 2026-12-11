@@ -5,6 +5,7 @@ import Image from "next/image";
 import { CheckCircle2, Gift, ShoppingBag } from "lucide-react";
 import { COMBOS, formatVND } from "@/data/products";
 import { useCart } from "@/context/CartContext";
+import ImageWatermark from "@/components/ImageWatermark";
 
 export default function ComboSection() {
   const { addToCart } = useCart();
@@ -55,6 +56,7 @@ export default function ComboSection() {
                         : "object-cover"
                     }
                   />
+                  <ImageWatermark compact />
                   <span className="absolute top-3 left-3 rounded-full bg-[#FF758F] px-3 py-1 text-xs font-bold text-white shadow-xs">
                     {badgeText}
                   </span>
