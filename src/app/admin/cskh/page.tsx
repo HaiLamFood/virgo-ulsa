@@ -309,7 +309,17 @@ export default function AdminCskhPage() {
                   hàng.
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full border border-[#FFB5A7]/50 bg-[#FFF6EA] px-3.5 py-2 text-xs font-bold text-[#9C4221]">
+                  Suất Cookies giới thiệu:{" "}
+                  {Math.min(
+                    10,
+                    orders.filter(
+                      (o) => o.referral_code && o.status !== "cancelled"
+                    ).length
+                  )}
+                  /10
+                </span>
                 <button
                   type="button"
                   onClick={() => fetchAllData(authedPassword)}

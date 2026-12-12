@@ -107,6 +107,27 @@ export default function CartDrawer() {
   const [deliverySlot, setDeliverySlot] = useState(DELIVERY_SLOTS[0]);
   const [createdOrderCode, setCreatedOrderCode] = useState<string | null>(null);
   const [savingOrder, setSavingOrder] = useState(false);
+  const [voucherStatus, setVoucherStatus] = useState<{
+    remaining: number;
+    limit: number;
+    isExhausted: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    fetch("/api/voucher-status")
+      .then((r) => r.json())
+      .then((data) => {
+        if (typeof data?.limit === "number") {
+          setVoucherStatus({
+            remaining: Number(data.remaining ?? data.limit),
+            limit: data.limit,
+            isExhausted: Boolean(data.isExhausted),
+          });
+        }
+      })
+      .catch(() => {});
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -471,9 +492,26 @@ export default function CartDrawer() {
                       onChange={(e) =>
                         updateField("referralCode", e.target.value)
                       }
-                      placeholder="VD: ULSA-BANBE"
+                      placeholder={
+                        voucherStatus?.isExhausted
+                          ? "Đã hết 10/10 suất Cookies"
+                          : "VD: ULSA-BANBE"
+                      }
                       className="w-full rounded-xl border border-[#FFB5A7]/40 bg-white px-3 py-2 text-xs text-[#4A3525] placeholder:text-[#7D5A44]/50 focus:border-[#FF758F] focus:outline-none"
                     />
+                    {voucherStatus && (
+                      <p
+                        className={`mt-1 text-[10px] font-semibold ${
+                          voucherStatus.isExhausted
+                            ? "text-[#C9184A]"
+                            : "text-[#2D6A4F]"
+                        }`}
+                      >
+                        {voucherStatus.isExhausted
+                          ? `Ưu đãi Cookies đã hết ${voucherStatus.limit}/${voucherStatus.limit} suất (đơn vẫn tích điểm bình thường).`
+                          : `Còn ${voucherStatus.remaining}/${voucherStatus.limit} suất tặng Cookies miễn phí.`}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-semibold text-[#7D5A44]">
