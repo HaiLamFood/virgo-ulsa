@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSupabaseServerClient } from "@/lib/supabase";
 
-export const MAX_REFERRAL_VOUCHERS = 10;
+const MAX_REFERRAL_VOUCHERS = 10;
 
 export async function GET() {
   const supabase = getSupabaseServerClient();
